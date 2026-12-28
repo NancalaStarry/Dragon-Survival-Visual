@@ -1,0 +1,35 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.nancalastarry.dragonsurvivalvisual.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "dragonsurvival_visual.refmap.json",
+  "mixins": [],
+  "client": [
+    "MixinADMapTypeBuilder",
+    "MixinAltarTypeButton",
+    "MixinClientConfigurationHandler",
+    "MixinClientDragonRenderer",
+    "MixinConfigValue",
+    "MixinDragonArmorRenderLayer",
+    "MixinDragonBody",
+    "MixinDragonEmoteScreen",
+    "MixinDragonEntity",
+    "MixinDragonGlowLayerRenderer",
+    "MixinDragonModel",
+    "MixinDragonStage",
+    "MixinDragonStateProvider",
+    "MixinInventoryScreen",
+    "MixinInventoryScreenHandler",
+    "MixinItemInHandRenderer",
+    "MixinLevelRenderer",
+    "MixinNetworkHandler",
+    "MixinPacketSend",
+    "MixinResourceHelper",
+    "MixinServerFlightHandler",
+    "MixinStageResources"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
