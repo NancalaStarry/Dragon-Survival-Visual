@@ -1,0 +1,46 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="NancalaStarry"
+description='''
+A pure client-side addon that displays Dragon Survival appearances on servers without Dragon Survival installed.
+Supports dragon models, animations, Dragon Editor slots, Dragon Emotes, online skin databases, local PNG skins, and third-party Dragon Survival addons without modifying hitboxes, physics, or gameplay.
+Automatically stays completely dormant on multiplayer servers that have Dragon Survival installed.
+Requires Dragon Survival and GeckoLib on the client.
+'''
+
+[[mixins]]
+config="dragonsurvival_visual.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="dragonsurvival"
+    type="required"
+    versionRange="${dragonsurvival_version_range}"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="geckolib"
+    type="required"
+    versionRange="${geckolib_version_range}"
+    ordering="AFTER"
+    side="CLIENT"
