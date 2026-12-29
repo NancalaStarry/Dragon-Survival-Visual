@@ -1,6 +1,7 @@
 package com.nancalastarry.dragonsurvivalvisual.mixin;
 
 import com.nancalastarry.dragonsurvivalvisual.DragonSurvivalVisual;
+import com.nancalastarry.dragonsurvivalvisual.client.DragonAddonRegistry;
 import com.nancalastarry.dragonsurvivalvisual.config.BridgeConfig;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
@@ -38,6 +39,10 @@ public abstract class MixinADMapTypeBuilder {
                 if (shouldBypass) {
                     cir.setReturnValue(false);
                 }
+            } else if (id != null
+                    && DragonAddonRegistry.isExperimentalAddonBypassEnabled()
+                    && DragonAddonRegistry.isDragonSurvivalAddonNamespace(id.getNamespace())) {
+                cir.setReturnValue(false);
             }
         } catch (Exception e) {
             // 安全措施：如果出错，不干扰原始逻辑

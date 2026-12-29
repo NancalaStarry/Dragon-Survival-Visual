@@ -1,6 +1,7 @@
 package com.nancalastarry.dragonsurvivalvisual.mixin;
 
 import com.nancalastarry.dragonsurvivalvisual.DragonSurvivalVisual;
+import com.nancalastarry.dragonsurvivalvisual.client.DragonAddonRegistry;
 import com.nancalastarry.dragonsurvivalvisual.client.VisualRenderContext;
 import com.nancalastarry.dragonsurvivalvisual.client.gui.VisualDragonEditorScreen;
 import com.nancalastarry.dragonsurvivalvisual.client.gui.VisualDragonEmoteScreen;
@@ -32,21 +33,25 @@ public abstract class MixinPacketSend {
             if (!BridgeConfig.ALLOW_VANILLA_SERVERS.get()) {
                 return;
             }
-            if (!containsDragonSurvivalPayload(payload, payloads)) {
+            if (containsDragonSurvivalPayload(payload, payloads)) {
+                boolean shouldDrop = !VisualRenderContext.serverSupportsDragonSurvival();
+                if (!shouldDrop && VisualRenderContext.isSingleplayerOrLan()) {
+                    Minecraft mc = Minecraft.getInstance();
+                    shouldDrop = mc != null
+                            && mc.player != null
+                            && VisualRenderContext.shouldRenderAsVisualDragon(mc.player)
+                            && (VisualRenderContext.isInVisualScope()
+                                || mc.screen instanceof VisualDragonEditorScreen
+                                || mc.screen instanceof VisualDragonEmoteScreen);
+                }
+                if (shouldDrop) {
+                    ci.cancel();
+                }
                 return;
             }
 
-            boolean shouldDrop = !VisualRenderContext.serverSupportsDragonSurvival();
-            if (!shouldDrop && VisualRenderContext.isSingleplayerOrLan()) {
-                Minecraft mc = Minecraft.getInstance();
-                shouldDrop = mc != null
-                        && mc.player != null
-                        && VisualRenderContext.shouldRenderAsVisualDragon(mc.player)
-                        && (VisualRenderContext.isInVisualScope()
-                            || mc.screen instanceof VisualDragonEditorScreen
-                            || mc.screen instanceof VisualDragonEmoteScreen);
-            }
-            if (shouldDrop) {
+            if (DragonAddonRegistry.isExperimentalAddonBypassEnabled()
+                    && shouldDropMissingAddonPayload(payload, payloads)) {
                 ci.cancel();
             }
         } catch (Exception e) {
@@ -73,5 +78,30 @@ public abstract class MixinPacketSend {
                 && payload.type() != null
                 && payload.type().id() != null
                 && "dragonsurvival".equals(payload.type().id().getNamespace());
+    }
+
+    private static boolean shouldDropMissingAddonPayload(CustomPacketPayload first, CustomPacketPayload[] extra) {
+        if (isMissingAddonPayload(first)) {
+            return true;
+        }
+        if (extra != null) {
+            for (CustomPacketPayload p : extra) {
+                if (isMissingAddonPayload(p)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean isMissingAddonPayload(CustomPacketPayload payload) {
+        if (payload == null || payload.type() == null || payload.type().id() == null) {
+            return false;
+        }
+        if (!DragonAddonRegistry.isDragonSurvivalAddonNamespace(payload.type().id().getNamespace())) {
+            return false;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        return mc == null || mc.getConnection() == null || !mc.getConnection().hasChannel(payload.type().id());
     }
 }

@@ -18,12 +18,14 @@ A pure client-side addon that displays Dragon Survival appearances on servers wi
   - Local PNG skins (`config/dragonsurvivalvisual/skins/*.png`, optional `*_glow.png`)
 - **First-Person Dragon Body & Elytra Animation**: Optional first-person 3D dragon body rendering (automatically hides vanilla arms) and Elytra glide/dive animation mapping.
 - **Multiplayer Player List**: Automatically detect remote players in Dragon Survival's online skin database, or manage custom per-player overrides via `config/dragonsurvivalvisual/lists/player_list.json` (with OS file picker, drag-and-drop import, and conflict resolution).
-- **Third-Party Addon Support**: Dynamically scans loaded Dragon Survival addon jars for custom species, bodies, stages, emote sets, stage resources, and body icons.
+- **Third-Party Addon Support**: Dynamically scans loaded Dragon Survival addon jars for custom species, bodies, stages, emote sets, stage resources, and body icons. For addons that register mandatory network channels, an optional **`[Experimental] Bypass DS Addon Channels`** toggle is available under **`V` → Multiplayer** (disabled by default; requires restarting Minecraft).
+  - *Note: Some addons include special client-side logic that relies on a server counterpart, so 100% compatibility cannot be guaranteed. If an addon behaves unexpectedly with this option enabled, please turn it off or remove that addon, and do not report the issue to the original addon author.*
 
 ## Requirements
 
 | Minecraft | Loader | Dragon Survival | GeckoLib | Java |
 | --- | --- | --- | --- | --- |
+| `26.1.2` | NeoForge `26.1.2.78+` | `2.1.12-beta+` | `5.5.2+` | Java 25 |
 | `1.21.1` | NeoForge `21.1.186+` | `2.0.74+` | `4.9.5+` | Java 21 |
 | `1.20.1` | Forge `47.1+` | `2.0+` | `4.8.6+` | Java 17 |
 
