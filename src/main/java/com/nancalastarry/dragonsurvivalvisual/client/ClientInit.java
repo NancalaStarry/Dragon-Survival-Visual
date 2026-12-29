@@ -33,6 +33,7 @@ public final class ClientInit {
 
     private static void clientSetup(final FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            DragonAddonRegistry.wasBypassEnabledAtStartup();
             VisualDragonFactory.ensureLoaded();
             VisualConfigManager.load();
             LocalSkinManager.init();

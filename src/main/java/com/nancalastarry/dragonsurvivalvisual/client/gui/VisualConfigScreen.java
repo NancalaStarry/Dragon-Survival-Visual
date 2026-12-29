@@ -1,10 +1,12 @@
 package com.nancalastarry.dragonsurvivalvisual.client.gui;
 
 import by.dragonsurvivalteam.dragonsurvival.client.skin_editor_system.CustomizationFileHandler;
+import com.nancalastarry.dragonsurvivalvisual.client.DragonAddonRegistry;
 import com.nancalastarry.dragonsurvivalvisual.client.LocalSkinManager;
 import com.nancalastarry.dragonsurvivalvisual.client.OnlineSkinRegistry;
 import com.nancalastarry.dragonsurvivalvisual.client.VisualDragonFactory;
 import com.nancalastarry.dragonsurvivalvisual.client.VisualRenderContext;
+import com.nancalastarry.dragonsurvivalvisual.config.BridgeConfig;
 import com.nancalastarry.dragonsurvivalvisual.config.VisualConfigManager;
 import com.nancalastarry.dragonsurvivalvisual.config.VisualProfile;
 import net.minecraft.Util;
@@ -353,6 +355,28 @@ public class VisualConfigScreen extends Screen {
 
         // Row 3: Live GitHub / Gitee connectivity indicator
         this.configList.addRow(new OnlineStatusRow());
+
+        // Opt-in experimental third-party addon channel bypass (requires restart)
+        boolean addonBypassEnabled = DragonAddonRegistry.isExperimentalAddonBypassEnabled();
+        Button addonBypassBtn = Button.builder(
+                PlayerOverrideEditScreen.boolLabel("gui.dragonsurvivalvisual.experimental_addon_channels", addonBypassEnabled),
+                btn -> {
+                    boolean next = !DragonAddonRegistry.isExperimentalAddonBypassEnabled();
+                    BridgeConfig.EXPERIMENTAL_BYPASS_ADDON_CHANNELS.set(next);
+                    BridgeConfig.EXPERIMENTAL_BYPASS_ADDON_CHANNELS.save();
+                    rebuildKeepingScroll();
+                }
+        ).bounds(0, 0, ROW_WIDTH, 20)
+                .tooltip(Tooltip.create(Component.translatable("gui.dragonsurvivalvisual.experimental_addon_channels.tooltip")))
+                .build();
+        this.configList.addRow(WidgetRow.full(addonBypassBtn));
+
+        if (addonBypassEnabled != DragonAddonRegistry.wasBypassEnabledAtStartup()) {
+            this.configList.addRow(new ColoredTextRow(
+                    Component.translatable("gui.dragonsurvivalvisual.experimental_addon_channels.restart"),
+                    0xFFFF55
+            ));
+        }
 
         // Row 4: Open list folder (points directly to player_list.json) & Import list file
         Button openListFolderBtn = Button.builder(

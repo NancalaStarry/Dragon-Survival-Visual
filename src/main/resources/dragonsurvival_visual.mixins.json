@@ -23,9 +23,11 @@
     "MixinItemInHandRenderer",
     "MixinLevelRenderer",
     "MixinNetworkHandler",
+    "MixinNetworkInstance",
     "MixinPacketSend",
     "MixinResourceHelper",
     "MixinServerFlightHandler",
+    "MixinSimpleChannel",
     "MixinStageResources"
   ],
   "injectors": {
