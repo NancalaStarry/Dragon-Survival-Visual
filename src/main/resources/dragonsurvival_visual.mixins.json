@@ -12,6 +12,7 @@
     "MixinDataMapType",
     "MixinDragonArmorRenderLayer",
     "MixinDragonBody",
+    "MixinDragonEditorHandler",
     "MixinDragonEmoteScreen",
     "MixinDragonEntity",
     "MixinDragonGlowLayerRenderer",
