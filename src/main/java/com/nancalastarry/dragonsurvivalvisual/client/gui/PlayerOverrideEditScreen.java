@@ -63,7 +63,11 @@ public class PlayerOverrideEditScreen extends Screen {
                 Component.translatable("gui.dragonsurvivalvisual.body", labelBody(draft.body)),
                 btn -> {
                     draft.body = VisualProfile.nextOption(VisualDragonFactory.getBodyOptionsForSpecies(draft.species), draft.body);
-                    btn.setMessage(Component.translatable("gui.dragonsurvivalvisual.body", labelBody(draft.body)));
+                    if (draft.skinSource == VisualProfile.SkinSource.EDITOR_SLOT) {
+                        rebuildWidgets();
+                    } else {
+                        btn.setMessage(Component.translatable("gui.dragonsurvivalvisual.body", labelBody(draft.body)));
+                    }
                 }
         ).bounds(rightX, y, colW, 20).build());
         y += rowH;
@@ -112,10 +116,10 @@ public class PlayerOverrideEditScreen extends Screen {
         // Conditional skin source controls
         if (draft.skinSource == VisualProfile.SkinSource.EDITOR_SLOT) {
             addRenderableWidget(Button.builder(
-                    labelEditorSlot(draft.editorSlot),
+                    labelEditorSlot(draft.editorSlot, draft),
                     btn -> {
                         draft.editorSlot = (draft.editorSlot % CustomizationFileHandler.MAX_SAVE_SLOTS) + 1;
-                        btn.setMessage(labelEditorSlot(draft.editorSlot));
+                        btn.setMessage(labelEditorSlot(draft.editorSlot, draft));
                     }
             ).bounds(leftX, y, fullW, 20).build());
         } else if (draft.skinSource == VisualProfile.SkinSource.ONLINE) {
@@ -200,17 +204,40 @@ public class PlayerOverrideEditScreen extends Screen {
         this.minecraft.setScreen(parent);
     }
 
-    static Component labelEditorSlot(int slot) {
-        boolean filled = false;
+    static Component labelEditorSlot(int slot, VisualProfile.PlayerVisualProfile profile) {
+        Component status = Component.translatable("gui.dragonsurvivalvisual.editor_slot_empty");
         try {
             Minecraft mc = Minecraft.getInstance();
             if (mc != null && mc.level != null) {
-                filled = CustomizationFileHandler.load(slot, mc.level.registryAccess()) != null;
+                CustomizationFileHandler.SavedCustomization saved =
+                        CustomizationFileHandler.load(slot, mc.level.registryAccess());
+                if (saved != null && saved.getCustomization() != null) {
+                    status = Component.translatable("gui.dragonsurvivalvisual.editor_slot_filled");
+                    if (profile != null) {
+                        ResourceLocation expectedSpecies = VisualDragonFactory.normalizeId(profile.species, "cave_dragon");
+                        ResourceLocation savedSpecies = saved.getDragonSpecies() != null
+                                ? saved.getDragonSpecies().location()
+                                : null;
+                        if (savedSpecies == null || !savedSpecies.equals(expectedSpecies)) {
+                            Component speciesLabel = savedSpecies != null
+                                    ? labelSpecies(savedSpecies.toString())
+                                    : Component.literal("?");
+                            status = Component.translatable(
+                                    "gui.dragonsurvivalvisual.editor_slot_mismatch_species",
+                                    speciesLabel
+                            );
+                        } else {
+                            ResourceLocation expectedModel = VisualDragonFactory.getBody(profile.body).value().model();
+                            ResourceLocation savedModel = saved.getDragonModel();
+                            if (savedModel == null || !savedModel.equals(expectedModel)) {
+                                status = Component.translatable("gui.dragonsurvivalvisual.editor_slot_mismatch_model");
+                            }
+                        }
+                    }
+                }
             }
         } catch (Exception ignored) {
         }
-        Component status = Component.translatable(
-                filled ? "gui.dragonsurvivalvisual.editor_slot_filled" : "gui.dragonsurvivalvisual.editor_slot_empty");
         return Component.translatable("gui.dragonsurvivalvisual.editor_slot", slot, status);
     }
 

@@ -168,7 +168,11 @@ public class VisualConfigScreen extends Screen {
                 Component.translatable("gui.dragonsurvivalvisual.body", PlayerOverrideEditScreen.labelBody(self.body)),
                 btn -> {
                     self.body = VisualProfile.nextOption(VisualDragonFactory.getBodyOptionsForSpecies(self.species), self.body);
-                    btn.setMessage(Component.translatable("gui.dragonsurvivalvisual.body", PlayerOverrideEditScreen.labelBody(self.body)));
+                    if (self.skinSource == VisualProfile.SkinSource.EDITOR_SLOT) {
+                        rebuildKeepingScroll();
+                    } else {
+                        btn.setMessage(Component.translatable("gui.dragonsurvivalvisual.body", PlayerOverrideEditScreen.labelBody(self.body)));
+                    }
                 }
         ).bounds(0, 0, COL_W, 20).build();
         this.configList.addRow(WidgetRow.pair(speciesBtn, bodyBtn));
@@ -241,10 +245,10 @@ public class VisualConfigScreen extends Screen {
         // Row 7+: Source-specific controls
         if (self.skinSource == VisualProfile.SkinSource.EDITOR_SLOT) {
             Button slotBtn = Button.builder(
-                    PlayerOverrideEditScreen.labelEditorSlot(self.editorSlot),
+                    PlayerOverrideEditScreen.labelEditorSlot(self.editorSlot, self),
                     btn -> {
                         self.editorSlot = (self.editorSlot % CustomizationFileHandler.MAX_SAVE_SLOTS) + 1;
-                        btn.setMessage(PlayerOverrideEditScreen.labelEditorSlot(self.editorSlot));
+                        btn.setMessage(PlayerOverrideEditScreen.labelEditorSlot(self.editorSlot, self));
                     }
             ).bounds(0, 0, ROW_WIDTH, 20).build();
             this.configList.addRow(WidgetRow.full(slotBtn));
