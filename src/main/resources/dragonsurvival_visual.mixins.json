@@ -13,6 +13,7 @@
     "MixinConfigValue",
     "MixinDragonArmorRenderLayer",
     "MixinDragonBody",
+    "MixinDragonEditorHandler",
     "MixinDragonEmoteScreen",
     "MixinDragonEntity",
     "MixinDragonGlowLayerRenderer",
