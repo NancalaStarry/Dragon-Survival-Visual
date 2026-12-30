@@ -171,6 +171,7 @@ public class VisualDragonEditorScreen extends DragonEditorScreen {
 
     @Override
     public void onClose() {
+        VisualRenderContext.invalidateHandlers();
         if (this.minecraft != null) {
             this.minecraft.setScreen(returnScreen);
         }

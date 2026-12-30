@@ -44,6 +44,8 @@
   "gui.dragonsurvivalvisual.editor_slot": "Editor Slot: %s (%s)",
   "gui.dragonsurvivalvisual.editor_slot_filled": "Saved",
   "gui.dragonsurvivalvisual.editor_slot_empty": "Empty",
+  "gui.dragonsurvivalvisual.editor_slot_mismatch_species": "Mismatch: %s",
+  "gui.dragonsurvivalvisual.editor_slot_mismatch_model": "Model Mismatch",
   "gui.dragonsurvivalvisual.refresh_online": "Refresh Online",
   "gui.dragonsurvivalvisual.local_skin_file": "PNG: %s",
   "gui.dragonsurvivalvisual.local_skin_none": "(None selected)",

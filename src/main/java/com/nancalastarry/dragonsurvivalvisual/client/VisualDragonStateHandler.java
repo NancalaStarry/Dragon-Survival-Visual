@@ -60,6 +60,14 @@ public class VisualDragonStateHandler extends DragonStateHandler {
             CustomizationFileHandler.SavedCustomization saved =
                     CustomizationFileHandler.load(this.profile.editorSlot, provider);
             if (saved != null && saved.getCustomization() != null) {
+                boolean speciesMatch = saved.getDragonSpecies() != null
+                        && saved.getDragonSpecies().equals(speciesKey());
+                boolean modelMatch = saved.getDragonModel() != null
+                        && saved.getDragonModel().equals(this.bodyHolder.value().model());
+                if (!speciesMatch || !modelMatch) {
+                    this.hasEditorSlot = false;
+                    return;
+                }
                 this.customization = saved.getCustomization().copy(provider);
                 this.customization.defaultSkin = false;
                 this.customization.wings = this.profile.showWings;

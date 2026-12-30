@@ -44,6 +44,8 @@
   "gui.dragonsurvivalvisual.editor_slot": "编辑器槽位：%s（%s）",
   "gui.dragonsurvivalvisual.editor_slot_filled": "已有皮肤",
   "gui.dragonsurvivalvisual.editor_slot_empty": "空",
+  "gui.dragonsurvivalvisual.editor_slot_mismatch_species": "不匹配：%s",
+  "gui.dragonsurvivalvisual.editor_slot_mismatch_model": "模型不匹配",
   "gui.dragonsurvivalvisual.refresh_online": "刷新在线皮肤",
   "gui.dragonsurvivalvisual.local_skin_file": "PNG：%s",
   "gui.dragonsurvivalvisual.local_skin_none": "（未选择）",
